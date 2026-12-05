@@ -1,0 +1,46 @@
+// @voicemint/react-native — Android bridge to voicemint-android.
+buildscript {
+    ext.safeExtGet = { prop, fallback -> rootProject.ext.has(prop) ? rootProject.ext.get(prop) : fallback }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${safeExtGet('kotlinVersion', '1.9.24')}"
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace "com.alphaaiservice.voicemint.reactnative"
+    compileSdkVersion safeExtGet("compileSdkVersion", 34)
+
+    defaultConfig {
+        minSdkVersion safeExtGet("minSdkVersion", 24)
+    }
+
+    // React Native >= 0.73 builds with Java 17.
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    // Until voicemint-android is on Maven Central: `./gradlew publishToMavenLocal`
+    // in a clone of https://github.com/alphaaiservice/voicemint-android.
+    mavenLocal()
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "com.alphaaiservice.voicemint:voicemint-android:0.1.0"
+}

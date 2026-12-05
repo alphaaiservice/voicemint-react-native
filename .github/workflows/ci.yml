@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  js:
+    # The JS layer with the native module mocked, against protocol/test-vectors.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  # The native bridges (android/, ios/) compile inside a React Native app that
+  # links this package; they need voicemint-android on Maven and voicemint-ios
+  # on CocoaPods first (see README "Publishing order").
