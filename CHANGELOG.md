@@ -3,6 +3,11 @@
 This project follows [semantic versioning](https://semver.org). While the
 major version is 0, a breaking change bumps the minor version.
 
+## 0.1.2 — 2026-12-06
+
+- Published from GitHub Actions through npm trusted publishing (OIDC), with
+  provenance; no stored npm token. No code changes.
+
 ## 0.1.1 — 2026-12-06
 
 - The default `baseUrl` is now `https://api.voicemint.io`, the VoiceMint
