@@ -3,12 +3,20 @@
   "version": "0.1.1",
   "description": "Talk to a VoiceMint agent by voice from a React Native app.",
   "license": "MIT",
-  "homepage": "https://github.com/alphaaiservice/voicemint-react-native",
+  "homepage": "https://docs.voicemint.io",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alphaaiservice/voicemint-react-native.git"
   },
-  "author": "Alpha AI Service Pvt Ltd",
+  "bugs": {
+    "url": "https://github.com/alphaaiservice/voicemint-react-native/issues",
+    "email": "developers@alphaaiservice.com"
+  },
+  "author": {
+    "name": "Alpha AI Service Pvt Ltd",
+    "email": "developers@alphaaiservice.com",
+    "url": "https://github.com/alphaaiservice"
+  },
   "main": "src/index.ts",
   "types": "src/index.ts",
   "react-native": "src/index.ts",
@@ -32,13 +40,20 @@
   "keywords": [
     "voicemint",
     "voice",
+    "voice-agent",
     "agent",
     "react-native",
-    "speech"
+    "ios",
+    "android",
+    "speech",
+    "realtime"
   ],
   "peerDependencies": {
     "react": "*",
     "react-native": ">=0.71"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "devDependencies": {
     "@types/jest": "^29.5.12",
