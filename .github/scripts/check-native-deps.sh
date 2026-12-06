@@ -8,10 +8,17 @@
 #   and use it for com.alphaaiservice.voicemint:voicemint-android; mavenLocal()
 #   is allowed only behind the voicemintUseMavenLocal opt-in, and flatDir /
 #   files() / fileTree() / project() dependencies are refused.
-# - <podspec> must depend on the VoiceMint pod by version ("~> X.Y.Z"); :path
-#   and :git are refused.
-# - The versions must be on Maven Central and CocoaPods trunk: an error with
-#   --require-published (a real release), a warning otherwise (a dry run).
+# - <podspec> must take voicemint-ios from its GitHub repository at one
+#   explicit version: voicemint_ios_url = "https://github.com/alphaaiservice/voicemint-ios.git",
+#   voicemint_ios_version = "X.Y.Z", used by both the spm_dependency (React
+#   Native >= 0.75, upToNextMinorVersion from that version, product VoiceMint)
+#   and the CocoaPods fallback s.dependency "VoiceMint", "~> #{voicemint_ios_version}".
+#   :path / :git dependencies and any other package URL are refused.
+# - The versions must be published: voicemint-android on Maven Central and the
+#   voicemint-ios git tag vX.Y.Z (CocoaPods trunk is read-only since
+#   2 December 2026; SwiftPM and the CocoaPods :git fallback use the tag). An
+#   error with --require-published (a real release), a warning otherwise (a
+#   dry run).
 set -euo pipefail
 
 gradle_file="${1:?usage: check-native-deps.sh <build.gradle> <podspec> [--require-published]}"
@@ -42,18 +49,44 @@ if printf '%s\n' "$gradle_code" | grep -nE 'flatDir|files\(|fileTree\(|project\(
 fi
 
 # --- iOS ---------------------------------------------------------------------
+ios_repo="https://github.com/alphaaiservice/voicemint-ios.git"
+own_repo="https://github.com/alphaaiservice/voicemint-react-native.git"
 podspec_code="$(grep -v '^[[:space:]]*#' "$podspec")"
 ios_version="$(printf '%s\n' "$podspec_code" |
-  sed -n "s/^ *s\.dependency *[\"']VoiceMint[\"'] *, *[\"']~> *\([^\"']*\)[\"'].*$/\1/p")"
+  sed -n 's/^ *voicemint_ios_version *= *"\([^"]*\)" *$/\1/p')"
 if [[ ! "$ios_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-  error "$podspec: expected s.dependency 'VoiceMint', '~> X.Y.Z', found '${ios_version}'"
+  error "$podspec: expected 'voicemint_ios_version = \"X.Y.Z\"', found '${ios_version}'"
 fi
-if printf '%s\n' "$podspec_code" | grep -E '^ *s\.dependency' | grep -E ':path|:git'; then
-  error "$podspec: :path / :git dependencies are not allowed in a release"
+if ! grep -qxE " *voicemint_ios_url *= *\"${ios_repo//./\\.}\" *" <<<"$podspec_code"; then
+  error "$podspec: expected 'voicemint_ios_url = \"$ios_repo\"'"
+fi
+# The only URLs are this package's own source and voicemint-ios.
+if printf '%s\n' "$podspec_code" | grep -oE '[a-z]+://[^"'"'"' ]+' |
+  grep -vxF -e "$ios_repo" -e "$own_repo"; then
+  error "$podspec: unexpected URL above (the native SDK must come from $ios_repo)"
+fi
+# spm_dependency (React Native >= 0.75) and the CocoaPods fallback must both use
+# voicemint_ios_url / voicemint_ios_version.
+# shellcheck disable=SC2016 # #{...} is Ruby, matched literally
+required=(
+  'if defined?(spm_dependency)'
+  'url: voicemint_ios_url,'
+  'requirement: { kind: "upToNextMinorVersion", minimumVersion: voicemint_ios_version },'
+  'products: ["VoiceMint"]'
+  's.dependency "VoiceMint", "~> #{voicemint_ios_version}"'
+)
+for line in "${required[@]}"; do
+  if ! grep -qF -- "$line" <<<"$podspec_code"; then
+    error "$podspec: expected the line: $line"
+  fi
+done
+# Local paths and git dependencies (anything but s.source, this package's own tag).
+if printf '%s\n' "$podspec_code" | grep -v '^ *s\.source *=' | grep -nE ':path|:git|path:|:branch|:commit'; then
+  error "$podspec: :path / :git / local-path dependencies are not allowed in a release"
 fi
 
 if [[ "$errors" -gt 0 ]]; then exit 1; fi
-echo "voicemint-android $android_version (Maven Central), VoiceMint pod ~> $ios_version (CocoaPods trunk)"
+echo "voicemint-android $android_version (Maven Central), voicemint-ios $ios_version (git tag v$ios_version; SwiftPM upToNextMinor, CocoaPods ~> $ios_version)"
 
 # --- Published? --------------------------------------------------------------
 missing() {
@@ -69,11 +102,8 @@ if ! curl -fs -o /dev/null "$pom"; then
   missing "voicemint-android $android_version is not on Maven Central ($pom). Release voicemint-android first."
 fi
 
-for pod in VoiceMint VoiceMintCore; do
-  if ! curl -fsS "https://trunk.cocoapods.org/api/v1/pods/$pod" 2>/dev/null |
-    jq -e --arg v "$ios_version" 'any(.versions[]; .name == $v)' >/dev/null; then
-    missing "$pod $ios_version is not on CocoaPods trunk. Release voicemint-ios first."
-  fi
-done
+if ! git ls-remote --exit-code --tags "$ios_repo" "refs/tags/v$ios_version" >/dev/null; then
+  missing "voicemint-ios has no tag v$ios_version ($ios_repo). Release voicemint-ios first."
+fi
 
 if [[ "$errors" -gt 0 ]]; then exit 1; fi

@@ -25,24 +25,41 @@ React Native ≥ 0.71 (old or new architecture through the interop layer).
 Expo: use a [development build](https://docs.expo.dev/develop/development-builds/introduction/),
 not Expo Go.
 
-### Publishing order (until 0.1.1 is on the registries)
+Until `@voicemint/react-native` is on npm, install it from the git tag:
+`npm install github:alphaaiservice/voicemint-react-native#v0.1.1`.
 
-This package depends on the native SDKs as published artifacts. Until they are
-released:
+### Android
 
-- **Android** — `com.alphaaiservice.voicemint:voicemint-android:0.1.1` (Maven
-  Central). Meanwhile: clone voicemint-android and run
-  `./gradlew publishToMavenLocal`, then add `voicemintUseMavenLocal=true` to your
-  app's `android/gradle.properties` so this package also looks in `mavenLocal()`.
-- **iOS** — CocoaPods `VoiceMint` + `VoiceMintCore` 0.1.1 (trunk). Meanwhile, in
-  your app's `Podfile`:
+Nothing to add: the package depends on
+`com.alphaaiservice.voicemint:voicemint-android:0.1.1` from Maven Central.
+(To try an unreleased native SDK: `./gradlew publishToMavenLocal` in
+voicemint-android, then `voicemintUseMavenLocal=true` in your app's
+`android/gradle.properties`.)
+
+### iOS
+
+The native SDK, [voicemint-ios](https://github.com/alphaaiservice/voicemint-ios),
+is distributed through **Swift Package Manager** only. It is not on CocoaPods
+trunk, which has been read-only since 2 December 2026.
+
+- **React Native ≥ 0.75**: nothing to add. The podspec declares the Swift
+  package with React Native's `spm_dependency`
+  (`https://github.com/alphaaiservice/voicemint-ios`, up to the next minor
+  version from 0.1.1, product `VoiceMint`), and `pod install` adds it to the
+  Pods project. Do **not** also add the pods below. React Native may warn that
+  a Swift package with static linking "might cause linker errors"; if you get
+  any, build with `USE_FRAMEWORKS=dynamic` as that warning suggests.
+- **React Native < 0.75** (no `spm_dependency`): the podspec falls back to a
+  CocoaPods dependency on `VoiceMint ~> 0.1.1`, which you take from the git tag.
+  Add to your app's `ios/Podfile`, inside the app target, then `pod install`:
 
   ```ruby
   pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
   pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
   ```
-- **npm** — `@voicemint/react-native`; meanwhile
-  `npm install github:alphaaiservice/voicemint-react-native#v0.1.1`.
+
+  Without these lines `pod install` fails with "Unable to find a specification
+  for `VoiceMint`".
 
 ## Permissions
 

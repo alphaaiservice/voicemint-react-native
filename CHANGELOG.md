@@ -12,6 +12,16 @@ major version is 0, a breaking change bumps the minor version.
 - `protocol/` re-synced with the canonical copy: the example host in
   MOBILE-PROTOCOL.md and `test-vectors/urls.json` is now `api.voicemint.io`
   (still protocol 1; no wire change).
+- iOS: the native SDK (voicemint-ios) now comes from its GitHub repository,
+  not CocoaPods trunk, which has been read-only since 2 December 2026 (the
+  `VoiceMint` pod was never published there). On React Native ≥ 0.75 the
+  podspec adds it as a Swift package with `spm_dependency` (up to the next
+  minor version from 0.1.1, product `VoiceMint`); on older React Native it
+  falls back to `VoiceMint ~> 0.1.1`, which the app's Podfile takes from the
+  tag `v0.1.1` (see README "iOS").
+- Native SDKs: voicemint-android 0.1.1 (Maven Central) and voicemint-ios
+  0.1.1, the first published native releases.
+- The release check verifies the voicemint-ios tag instead of CocoaPods trunk.
 
 ## 0.1.0 — 2026-12-05
 

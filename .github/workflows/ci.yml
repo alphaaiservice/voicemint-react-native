@@ -25,5 +25,5 @@ jobs:
       - run: npm run typecheck
       - run: npm test
   # The native bridges (android/, ios/) compile inside a React Native app that
-  # links this package; they need voicemint-android on Maven and voicemint-ios
-  # on CocoaPods first (see README "Publishing order").
+  # links this package; they need voicemint-android on Maven Central and the
+  # voicemint-ios git tag (see README "Install").
