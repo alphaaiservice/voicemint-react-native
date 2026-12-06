@@ -7,7 +7,7 @@
 /** The mobile protocol version this package expects (protocol/test-vectors/manifest.json). */
 export const PROTOCOL_VERSION = 1;
 
-export const DEFAULT_BASE_URL = 'https://voicemint-api.alphaaiservice.com';
+export const DEFAULT_BASE_URL = 'https://api.voicemint.io';
 
 export type SessionState = 'connecting' | 'listening' | 'speaking' | 'ended' | 'error';
 export type Speaker = 'user' | 'agent';

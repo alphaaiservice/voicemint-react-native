@@ -128,7 +128,7 @@ describe('VoiceMintSession bridge', () => {
     expect(await session.sendText('hi')).toBe(true);
     await session.stop();
     expect(native.calls).toEqual([
-      ['create', session.id, 'vm_lst_x', 'wss://voicemint-api.alphaaiservice.com/api/v1/agents/a1/live', true],
+      ['create', session.id, 'vm_lst_x', 'wss://api.voicemint.io/api/v1/agents/a1/live', true],
       ['start', session.id],
       ['mute', session.id, true],
       ['sendText', session.id, 'hi'],

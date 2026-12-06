@@ -76,7 +76,7 @@ def voicemint_token(body: dict, user=Depends(current_user)):
     return {"ws_url": s["ws_url"], "token": s["token"]}
 ```
 
-Or plain HTTP: `POST https://voicemint-api.alphaaiservice.com/api/v1/agents/{agent_id}/live-sessions`
+Or plain HTTP: `POST https://api.voicemint.io/api/v1/agents/{agent_id}/live-sessions`
 with `Authorization: Bearer $VOICEMINT_API_KEY` (a key with `agents.write`).
 Authenticate *your* user on that endpoint: each token spends your credits.
 
@@ -111,7 +111,7 @@ Every `on…` returns an unsubscribe function (also `session.on('state', fn)`).
 | | |
 |---|---|
 | `new VoiceMintSession({ token, wsUrl })` | the mint response's `ws_url` (must be `wss://`) |
-| `new VoiceMintSession({ token, agentId, baseUrl?, speakerphone? })` | socket `wss://…/api/v1/agents/{agentId}/live`; `baseUrl` default `https://voicemint-api.alphaaiservice.com` |
+| `new VoiceMintSession({ token, agentId, baseUrl?, speakerphone? })` | socket `wss://…/api/v1/agents/{agentId}/live`; `baseUrl` default `https://api.voicemint.io` |
 | `start(): Promise<void>` | connect and talk; once per session |
 | `stop(): Promise<void>` | hang up; safe any time, any number of times |
 | `mute(muted): Promise<void>` | stop sending the microphone (the session stays open) |
