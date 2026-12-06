@@ -1,6 +1,6 @@
 {
   "name": "@voicemint/react-native",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Talk to a VoiceMint agent by voice from a React Native app.",
   "license": "MIT",
   "homepage": "https://docs.voicemint.io",
