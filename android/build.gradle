@@ -43,7 +43,7 @@ repositories {
 }
 
 // The native SDK, pinned to a version released on Maven Central. Keep it in
-// step with the VoiceMint pod in voicemint-react-native.podspec; release.yml
+// step with voicemint_ios_version in voicemint-react-native.podspec; release.yml
 // fails if either is not published.
 def voicemintAndroidVersion = "0.1.1"
 

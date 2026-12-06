@@ -3,10 +3,11 @@ name: Release
 # Publishes @voicemint/react-native to npm when a tag v<version> is pushed. See
 # RELEASING.md.
 #
-# The package links the native SDKs (voicemint-android on Maven Central, the
-# VoiceMint pod on CocoaPods trunk) by version, so those must be released
-# first: a release fails if android/build.gradle or the podspec point at local
-# paths or at versions that are not published.
+# The package links the native SDKs (voicemint-android on Maven Central,
+# voicemint-ios by its git tag through SwiftPM or the CocoaPods :git fallback)
+# by version, so those must be released first: a release fails if
+# android/build.gradle or the podspec point at local paths or at versions that
+# are not published.
 #
 # npm uses trusted publishing (OIDC, npm CLI >= 11.5.1): the trusted publisher
 # on npmjs.com must match owner alphaaiservice, repository

@@ -13,19 +13,23 @@ This package links the native SDKs by version:
 | platform | dependency | declared in |
 |---|---|---|
 | Android | `com.alphaaiservice.voicemint:voicemint-android` (Maven Central) | `android/build.gradle` → `voicemintAndroidVersion` |
-| iOS | pod `VoiceMint` (+ `VoiceMintCore`) (CocoaPods trunk) | `voicemint-react-native.podspec` → `s.dependency "VoiceMint", "~> X.Y.Z"` |
+| iOS | [voicemint-ios](https://github.com/alphaaiservice/voicemint-ios) git tag `vX.Y.Z`: Swift package product `VoiceMint` (`spm_dependency`, React Native ≥ 0.75), or the `VoiceMint` pod from the tag (CocoaPods fallback) | `voicemint-react-native.podspec` → `voicemint_ios_version = "X.Y.Z"` |
 
 So for a release that needs new native code:
 
 1. release [voicemint-android](https://github.com/alphaaiservice/voicemint-android)
    and [voicemint-ios](https://github.com/alphaaiservice/voicemint-ios) first;
-2. wait until they are on Maven Central (repo1.maven.org) and CocoaPods trunk;
-3. bump `voicemintAndroidVersion` and the `VoiceMint` pod version here, then
-   release this package.
+2. wait until voicemint-android is on Maven Central (repo1.maven.org) and the
+   voicemint-ios tag `vX.Y.Z` is pushed (voicemint-ios is not on CocoaPods
+   trunk, which has been read-only since 2 December 2026);
+3. bump `voicemintAndroidVersion` and `voicemint_ios_version` here (and the
+   `:tag` in the README's CocoaPods fallback), then release this package.
 
 The release fails if either dependency is a local path (`mavenLocal()` without
 the `voicemintUseMavenLocal` opt-in, `flatDir`, `files()`, a podspec `:path`
-or `:git`) or a version that is not published yet. A dry run only warns.
+or `:git`, a package URL other than voicemint-ios) or a version that is not
+published yet (no Maven Central artifact, no voicemint-ios tag). A dry run
+only warns.
 
 The `voicemint-react-native` podspec is not pushed to CocoaPods trunk: React
 Native autolinking installs it from `node_modules`.
