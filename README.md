@@ -25,24 +25,24 @@ React Native ≥ 0.71 (old or new architecture through the interop layer).
 Expo: use a [development build](https://docs.expo.dev/develop/development-builds/introduction/),
 not Expo Go.
 
-### Publishing order (until 0.1.0 is on the registries)
+### Publishing order (until 0.1.1 is on the registries)
 
 This package depends on the native SDKs as published artifacts. Until they are
 released:
 
-- **Android** — `com.alphaaiservice.voicemint:voicemint-android:0.1.0` (Maven
+- **Android** — `com.alphaaiservice.voicemint:voicemint-android:0.1.1` (Maven
   Central). Meanwhile: clone voicemint-android and run
   `./gradlew publishToMavenLocal`, then add `voicemintUseMavenLocal=true` to your
   app's `android/gradle.properties` so this package also looks in `mavenLocal()`.
-- **iOS** — CocoaPods `VoiceMint` + `VoiceMintCore` 0.1.0 (trunk). Meanwhile, in
+- **iOS** — CocoaPods `VoiceMint` + `VoiceMintCore` 0.1.1 (trunk). Meanwhile, in
   your app's `Podfile`:
 
   ```ruby
-  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.0'
-  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.0'
+  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
   ```
 - **npm** — `@voicemint/react-native`; meanwhile
-  `npm install github:alphaaiservice/voicemint-react-native#v0.1.0`.
+  `npm install github:alphaaiservice/voicemint-react-native#v0.1.1`.
 
 ## Permissions
 
@@ -147,7 +147,7 @@ Jest runs the JS layer with the native module mocked: the URL rules and the
 `event` entries of every scenario in [`protocol/test-vectors`](protocol/test-vectors/README.md)
 replayed through the bridge. The protocol and audio themselves are tested in
 voicemint-android / voicemint-ios. The Android bridge (`android/`) has been
-compiled against `react-android` 0.74.5 and voicemint-android 0.1.0; the iOS
+compiled against `react-android` 0.74.5 and voicemint-android 0.1.1; the iOS
 bridge (`ios/`) needs Xcode inside an app; both need a device to verify audio.
 
 ## License
