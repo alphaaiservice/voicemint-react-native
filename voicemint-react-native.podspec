@@ -21,7 +21,7 @@ Pod::Spec.new do |s|
   # git tag. Keep the version in step with voicemintAndroidVersion in
   # android/build.gradle; release.yml checks that both are published.
   voicemint_ios_url = "https://github.com/alphaaiservice/voicemint-ios.git"
-  voicemint_ios_version = "0.1.1"
+  voicemint_ios_version = "0.1.2"
   if defined?(spm_dependency)
     # React Native >= 0.75: Swift Package Manager, linked into this pod by
     # React Native's post_install.
@@ -33,8 +33,8 @@ Pod::Spec.new do |s|
   else
     # Older React Native: CocoaPods. The app's Podfile must take the pods from
     # the git tag (see README "iOS on React Native < 0.75"):
-    #   pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
-    #   pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+    #   pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.2'
+    #   pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.2'
     s.dependency "VoiceMint", "~> #{voicemint_ios_version}"
   end
 end

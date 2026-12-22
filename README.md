@@ -42,17 +42,17 @@ trunk, which has been read-only since 2 December 2026.
 - **React Native ≥ 0.75**: nothing to add. The podspec declares the Swift
   package with React Native's `spm_dependency`
   (`https://github.com/alphaaiservice/voicemint-ios`, up to the next minor
-  version from 0.1.1, product `VoiceMint`), and `pod install` adds it to the
+  version from 0.1.2, product `VoiceMint`), and `pod install` adds it to the
   Pods project. Do **not** also add the pods below. React Native may warn that
   a Swift package with static linking "might cause linker errors"; if you get
   any, build with `USE_FRAMEWORKS=dynamic` as that warning suggests.
 - **React Native < 0.75** (no `spm_dependency`): the podspec falls back to a
-  CocoaPods dependency on `VoiceMint ~> 0.1.1`, which you take from the git tag.
+  CocoaPods dependency on `VoiceMint ~> 0.1.2`, which you take from the git tag.
   Add to your app's `ios/Podfile`, inside the app target, then `pod install`:
 
   ```ruby
-  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
-  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.1'
+  pod 'VoiceMintCore', :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.2'
+  pod 'VoiceMint',     :git => 'https://github.com/alphaaiservice/voicemint-ios.git', :tag => 'v0.1.2'
   ```
 
   Without these lines `pod install` fails with "Unable to find a specification
