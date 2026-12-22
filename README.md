@@ -1,6 +1,6 @@
 # VoiceMint for React Native
 
-Let your React Native app talk to a [VoiceMint](https://voicemint.alphaaiservice.com)
+Let your React Native app talk to a [VoiceMint](https://voicemint.io)
 agent by voice: microphone in, the agent's voice out, live transcripts, barge-in.
 
 The audio and the protocol run in the native VoiceMint SDKs
@@ -24,9 +24,6 @@ cd ios && pod install
 React Native ≥ 0.71 (old or new architecture through the interop layer).
 Expo: use a [development build](https://docs.expo.dev/develop/development-builds/introduction/),
 not Expo Go.
-
-Until `@voicemint/react-native` is on npm, install it from the git tag:
-`npm install github:alphaaiservice/voicemint-react-native#v0.1.1`.
 
 ### Android
 
