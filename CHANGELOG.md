@@ -3,6 +3,14 @@
 This project follows [semantic versioning](https://semver.org). While the
 major version is 0, a breaking change bumps the minor version.
 
+## 0.1.3 — 2026-12-22
+
+- iOS: uses voicemint-ios 0.1.2 (was 0.1.1), which carries its audio fix.
+  The Swift package requirement is now "up to the next minor version from
+  0.1.2"; on React Native < 0.75 take the pods from the tag `v0.1.2` (README
+  "iOS" updated).
+- README: install from npm; link to voicemint.io.
+
 ## 0.1.2 — 2026-12-06
 
 - Published from GitHub Actions through npm trusted publishing (OIDC), with

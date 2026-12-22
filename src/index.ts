@@ -12,4 +12,4 @@ export {
 export type { SessionState, Speaker, EndReason, ErrorKind, VoiceMintError, NativeEvent } from './protocol';
 export { requestMicrophonePermission } from './permissions';
 
-export const VERSION = '0.1.2';
+export const VERSION = '0.1.3';
